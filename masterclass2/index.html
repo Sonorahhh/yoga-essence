@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gratis Masterclass: Van Chaos naar Rust op de Groep</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Meta Pixel -->
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1150885160005544');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1150885160005544&ev=PageView&noscript=1"/></noscript>
+    <!-- Einde Meta Pixel -->
+    <style>
+        @font-face {
+            font-family: 'Horizon';
+            src: local('Horizon'), url('../fonts/Horizon.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --teal: #59bcba;
+            --teal-dark: #48a8a6;
+            --btn: #f60c6e;
+            --btn-hover: #d4055d;
+        }
+
+        body {
+            font-family: 'Libre Franklin', sans-serif;
+            color: #2d2d2d;
+            background: #fff;
+            padding-top: 46px;
+            padding-bottom: 68px;
+        }
+
+        /* BANNERS */
+        .top-banner {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: var(--teal);
+            color: #fff;
+            text-align: center;
+            padding: 13px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 200;
+            letter-spacing: 0.3px;
+        }
+
+        .bottom-banner {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: var(--teal);
+            color: #fff;
+            text-align: center;
+            padding: 11px 20px 13px;
+            z-index: 200;
+        }
+        .bottom-banner strong { display: block; font-size: 16px; font-weight: 700; }
+        .bottom-banner span { font-size: 13px; opacity: 0.9; }
+
+        /* MAIN */
+        .main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 32px 24px 40px;
+            text-align: center;
+        }
+
+        .label { font-size: 14px; color: #888; font-style: italic; margin-bottom: 8px; }
+
+        h1 {
+            font-family: 'Horizon', 'Libre Franklin', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #1a1a1a;
+            margin-bottom: 22px;
+        }
+
+        .subtitle {
+            font-size: 21px;
+            line-height: 1.5;
+            color: #333;
+            margin: 0 auto 16px;
+            max-width: 620px;
+        }
+
+        .tagline {
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 36px;
+            letter-spacing: 0.3px;
+        }
+
+        .cta-wrap { margin-bottom: 44px; }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--btn);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 20px 44px;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+        .cta-btn:hover { background: var(--btn-hover); }
+        .cta-btn .main-text { display: block; font-size: 17px; font-weight: 800; letter-spacing: 0.5px; }
+        .cta-btn .sub-text  { display: block; font-size: 12px; margin-top: 5px; opacity: 0.85; }
+
+        .photo-wrap { max-width: 280px; margin: 0 auto 6px; }
+        .photo-wrap img { width: 100%; display: block; }
+
+        .name-label { font-size: 13px; color: var(--teal); font-style: italic; margin-bottom: 28px; }
+
+        .bio {
+            font-size: 16px;
+            line-height: 1.75;
+            color: #444;
+            margin: 0 auto 14px;
+            max-width: 620px;
+        }
+
+        hr { border: none; border-top: 1px solid #eee; margin: 32px auto; max-width: 180px; }
+
+        /* AANMELDEN SECTIE */
+        .aanmelden-wrap {
+            max-width: 560px;
+            margin: 0 auto 40px;
+            padding: 0 24px;
+        }
+
+        /* VIDEO */
+        .video-wrap {
+            max-width: 360px;
+            margin: 0 auto 36px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+            background: #000;
+        }
+        .video-wrap video { width: 100%; display: block; aspect-ratio: 9 / 16; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 26px; }
+            .subtitle { font-size: 18px; }
+            .cta-btn { padding: 18px 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-banner" id="top-banner"></div>
+
+<div class="main">
+    <div class="video-wrap">
+        <video src="video.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+    </div>
+
+    <p class="label">Gratis masterclass:</p>
+    <h1>Van chaos naar rust op de groep:</h1>
+    <p class="subtitle">Stop met sussen, corrigeren en brandjes blussen zodat je weer weet waarom je ervoor koos om met kinderen te werken</p>
+    <p class="tagline">Zonder extra programma. Zonder zweverig gedoe.</p>
+
+    <div class="cta-wrap">
+        <button class="cta-btn" onclick="scrollNaarFormulier()">
+            <span class="main-text">JA, IK WIL HIER BIJ ZIJN 🐾</span>
+            <span class="sub-text">Aanmelden kan alleen via deze pagina</span>
+        </button>
+    </div>
+
+    <div class="photo-wrap">
+        <img src="../esther.png" alt="Esther Muizelaar">
+    </div>
+    <p class="name-label">Esther Muizelaar &nbsp;·&nbsp; Kinderyogadocent &amp; Opleider</p>
+
+    <p class="bio">Mijn naam is <strong>Esther Muizelaar</strong>. Ik werkte 17 jaar in de kinderopvang en kwam elke dag leeg thuis met het gevoel dat ik de kinderen niet kon geven wat ze nodig hadden. Totdat ik ontdekte hoe je met 5 minuten per dag de hele sfeer op je groep omdraait, zonder harder te werken.</p>
+    <p class="bio">Inmiddels heb ik meer dan 1000 pedagogisch professionals en gastouders geholpen om datzelfde te bereiken. 🌿</p>
+
+    <hr>
+
+    <div class="cta-wrap">
+        <button class="cta-btn" onclick="scrollNaarFormulier()">
+            <span class="main-text">JA, DIT WIL IK! 📅</span>
+            <span class="sub-text">Vol = vol! Het is live.</span>
+        </button>
+    </div>
+</div>
+
+<div id="aanmelden" class="aanmelden-wrap">
+    <div id="mw_3AKrpViiKCY_webinargeek"></div>
+</div>
+
+<div class="bottom-banner" id="bottom-banner"></div>
+
+<script>
+    document.getElementById('top-banner').innerHTML = '&#128197; Kies jouw datum en claim je plek &nbsp;&middot;&nbsp; Beperkt aantal plekken per datum';
+    document.getElementById('bottom-banner').innerHTML = '<strong>Kies jouw datum en schrijf je in! &#129321;</strong><span>Het is live dus zorg dat je er live bij bent.</span>';
+
+    function scrollNaarFormulier() {
+        document.getElementById('aanmelden').scrollIntoView({behavior: 'smooth'});
+    }
+</script>
+
+<script>
+(function(w,d,stn,sa,gn,se,fse){w[gn]=w[gn]||function(){(w[gn].q = w[gn].q||[]).push(arguments)};
+se=d.createElement(stn);fse=d.getElementsByTagName(stn)[0];se.id=gn;se.async=1;
+se.src=sa+"?t="+new Date().toISOString().slice(0, -9);fse.parentNode.insertBefore(se, fse);
+})(window, document, "script", "https://malong.webinargeek.com/malong.embed.js", "mw_3AKrpViiKCY");
+mw_3AKrpViiKCY("init", {
+    project: "registration",
+    identifier: "0bce36b8-59ea-47e3-adea-4bf86ca6c4bb",
+    shape: "inline"
+});
+</script>
+
+</body>
+</html>
